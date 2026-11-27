@@ -30,7 +30,7 @@ obj <- PrepSCTFindMarkers(obj, assay='SCT', verbose=TRUE)
 Idents(obj) <- 'condition'
 for (comp in unique(obj$celltype_res05)) for (mut in c('FUS','TDP')) {
  part <- subset(obj,subset=celltype_res05==comp)
- result <- FindMarkers(part,assay='SCT',slot='data',ident.1=mut,ident.2='CTRL',test.use='MAST',logfc.threshold=0,min.pct=0,latent.vars='sample',recorrect_umi=FALSE)
+ result <- FindMarkers(part,assay='SCT',slot='data',ident.1=mut,ident.2='CTRL',test.use='MAST',logfc.threshold=0,min.pct=0.05,latent.vars='sample',recorrect_umi=FALSE)
  result$gene <- rownames(result)
  result$BH_adjusted_P <- p.adjust(result$p_val,method='BH')
  stem <- paste(gsub('[^A-Za-z0-9_-]','_',comp),mut,sep='_')
